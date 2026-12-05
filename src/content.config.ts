@@ -7,7 +7,7 @@ const works = defineCollection({
     deity: z.string(),                       // es. "Kali"
     title_it: z.string(),                    // es. "L'Essenza del Tempo"
     title_en: z.string(),
-    series: z.enum(['Essence', 'The Codes of Beauty', 'Algorithm Monks', 'Archetipi', 'Gods of the Digital Age']),
+    series: z.enum(['Essence', 'The Codes of Beauty', 'Algorithm Monks', 'Archetipi', 'Gods of the Digital Age', 'Prompt Poetry']),
     year: z.number(),
     medium_it: z.string().default('Mosaico tipografico, lightbox'),
     medium_en: z.string().default('Typographic mosaic, lightbox'),
@@ -16,6 +16,11 @@ const works = defineCollection({
     feat: z.string().optional(),             // collaborazione, es. "feat. Gebelia"
     featured: z.boolean().default(false),
     order: z.number().default(0),
+    // Prompt Poetry: il retro della stampa con la poesia, e il testo della poesia
+    print_front: image().optional(),
+    poem_print: image().optional(),
+    poem_it: z.string().optional(),
+    poem_en: z.string().optional(),
   }),
 });
 

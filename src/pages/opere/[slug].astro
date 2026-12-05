@@ -20,17 +20,22 @@ const tr = t(lang);
 const url = (p: string) => getRelativeLocaleUrl(lang, p);
 
 const title = lang === 'en' ? work.data.title_en : work.data.title_it;
-const meta = [title, work.data.series, String(work.data.year)].filter(Boolean).join(' · ');
+const isPP = work.data.series === 'Prompt Poetry';
+const name = isPP ? title : work.data.deity;
+const poem = lang === 'en' ? work.data.poem_en : work.data.poem_it;
+const meta = [isPP ? '' : title, work.data.series, String(work.data.year)].filter(Boolean).join(' · ');
 
 const site = Astro.site!;
 const abs = new URL(Astro.url.pathname, site).href;
-const desc = lang === 'en'
+const desc = isPP
+  ? `${title}. Prompt Poetry, ${work.data.year}. ${lang === 'en' ? 'Poem and image by THEM (Domenico Fragata).' : 'Poesia e immagine di THEM (Domenico Fragata).'}`
+  : lang === 'en'
   ? `${work.data.deity} — ${title}. ${work.data.series} series, ${work.data.year}. Typographic portrait by THEM (Domenico Fragata).`
   : `${work.data.deity} — ${title}. Serie ${work.data.series}, ${work.data.year}. Ritratto tipografico di THEM (Domenico Fragata).`;
 const artworkLd = {
   '@context': 'https://schema.org',
   '@type': 'VisualArtwork',
-  name: `${work.data.deity} — ${title}`,
+  name: isPP ? title : `${work.data.deity} — ${title}`,
   artform: lang === 'en' ? 'Typographic mosaic' : 'Mosaico tipografico',
   dateCreated: String(work.data.year),
   isPartOf: work.data.series,
@@ -39,16 +44,24 @@ const artworkLd = {
   ...(work.data.cover ? { image: new URL(work.data.cover.src, site).href } : {}),
 };
 ---
-<Base title={`THEM · ${work.data.deity}`} description={desc} jsonld={artworkLd}>
-  <CodeTexture word={work.data.deity} />
-  <FacePage title={work.data.deity}>
+<Base title={`THEM · ${name}`} description={desc} jsonld={artworkLd}>
+  <CodeTexture word={name} />
+  <FacePage title={name}>
     <section class="prose" style="max-width:none">
       <div class="wrap">
+        <a href={url('arte')} class="back-link" style="margin:0 0 1.2rem">&#8592; {tr('back')}</a>
         <p class="mono">{meta}</p>
       </div>
     </section>
 
-    {work.data.cover ? (
+    {isPP && work.data.print_front && work.data.poem_print ? (
+      <section class="wrap" style="padding-bottom:clamp(2rem,5vh,4rem)">
+        <div class="print-pair">
+          <Image src={work.data.print_front} alt={title} widths={[768, 1200]} sizes="(max-width:820px) 100vw, 50vw" style={`flex-grow:${work.data.print_front.width / work.data.print_front.height}`} />
+          <Image src={work.data.poem_print} alt={(lang === 'en' ? 'The poem: ' : 'La poesia: ') + title} widths={[768, 1200]} sizes="(max-width:820px) 100vw, 50vw" style={`flex-grow:${work.data.poem_print.width / work.data.poem_print.height}`} />
+        </div>
+      </section>
+    ) : work.data.cover ? (
       <section class="wrap" style="padding-bottom:clamp(2rem,5vh,4rem)">
         <Image src={work.data.cover} alt={title} widths={[768, 1280, 1920]} sizes="100vw" style="width:100%;height:auto;border:1px solid var(--hair)" />
       </section>
@@ -58,6 +71,7 @@ const artworkLd = {
 
     <section class="prose">
       <div class="wrap">
+        {isPP && lang !== 'en' && poem && <p class="poem-text">{poem}</p>}
         <Content />
         <a href={url('arte')} class="back-link">&#8592; {tr('back')}</a>
       </div>

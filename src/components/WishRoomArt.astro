@@ -1,0 +1,89 @@
+---
+// Wish Room nella pagina Arte: l'opera partecipativa, con il link alla stanza.
+import { Image } from 'astro:assets';
+import { type Lang } from '../i18n/ui';
+import oca from '../assets/opere/wish-room/oca.jpg';
+import luceBuio from '../assets/opere/wish-room/luce-nel-buio.jpg';
+import tramonto from '../assets/opere/wish-room/tramonto.jpg';
+import onde from '../assets/opere/wish-room/onde.jpg';
+import padre from '../assets/opere/wish-room/padre.jpg';
+import finestre from '../assets/opere/wish-room/finestre.jpg';
+import filoErba from '../assets/opere/wish-room/filo-erba.jpg';
+import figlio from '../assets/opere/wish-room/figlio.jpg';
+import luceMattino from '../assets/opere/wish-room/luce-del-mattino.jpg';
+
+// La bacheca: nove desideri della serata, scritti da chi è entrato nella stanza (anonimi),
+// ciascuno con l'immagine composta dalle sue lettere. I primi tre e l'ultimo sono le copertine dei post.
+const wishes = [
+  { src: oca, pos: 'top',
+    it: `A volte vorrei essere un gabbiano e volare con tutti i miei amici, senza pensieri.`,
+    en: `Sometimes I wish I were a seagull, flying with all my friends, without a care.` },
+  { src: luceBuio, pos: 'top',
+    it: `La luce nel buio, il buio nella luce. La mia anima si accende disperdendo la paura.`,
+    en: `Light in the dark, dark in the light. My soul ignites and scatters fear.` },
+  { src: tramonto,
+    it: `Al tramonto salirò le scale che mi porteranno alla città della luce.`,
+    en: `At sunset I will climb the stairs that will lead me to the city of light.` },
+  { src: onde,
+    it: `Vorrei che le onde lavassero i miei peccati fino a farmi rinascere con un'anima pura.`,
+    en: `I wish the waves would wash away my sins until I am reborn with a pure soul.` },
+  { src: padre,
+    it: `Poter parlare per un pochino con mio padre, che è morto quando ero piccolo e l'ho conosciuto poco, potergli raccontare di me e di chi sono adesso.`,
+    en: `To talk for a little while with my father, who died when I was small and whom I barely knew, to tell him about me and who I am now.` },
+  { src: finestre,
+    it: `Quando cammino per strada vorrei conoscere la storia di ogni persona dietro ogni finestra.`,
+    en: `When I walk down the street I wish to know the story of every person behind every window.` },
+  { src: filoErba,
+    it: `Voglio essere un filo d'erba sospinto dal vento, che respira e cresce e conosce il mondo.`,
+    en: `I want to be a blade of grass carried by the wind, that breathes and grows and comes to know the world.` },
+  { src: figlio, pos: '80%',
+    it: `Vorrei spiegare a mio figlio che, se vuole, può cambiare il mondo.`,
+    en: `I wish I could explain to my son that, if he wants, he can change the world.` },
+  { src: luceMattino,
+    it: `Vorrei che la luce del mattino durasse fino a sera.`,
+    en: `I wish the morning light would last until the evening.` },
+];
+
+const lang = (Astro.currentLocale ?? 'it') as Lang;
+const en = lang === 'en';
+
+const intro = en ? [
+  `To desire comes from the Latin de-sidera, the absence of the stars: whoever desires looks up at a sky that does not answer and names what is missing. Wish Room gives that absence a room and someone to listen. Whoever enters writes a wish, a dream, a poem; the machine reads the words, draws an image from them, then rebuilds that image out of the very words of the text, so that the figure which appears is made, point by point, of what was written.`,
+  `The sheet is printed with the words beneath the image and falls into the room on top of the others. The floor slowly fills with wishes that no one reads in full and that everyone crosses in search of their own, recognisable only by the words they left there.`,
+  `You can also write from afar, from your phone, and your wish reaches the room like all the others; the page stays with you, so you can come back and see your image once the machine has composed it.`,
+  `Wish Room was installed at Glitch, Château du Fay, Joigny, France, on the night of 7 November 2026.`,
+] : [
+  `Desiderare viene da de-sidera, il venir meno delle stelle: chi desidera guarda un cielo che non risponde e nomina ciò che gli manca. Wish Room dà a quella mancanza una stanza e un ascolto; chi entra scrive un desiderio, un sogno, una poesia, e la macchina legge le sue parole, ne trae un'immagine e poi la ricompone con le parole stesse del testo, così che la figura che appare sia fatta, punto per punto, di ciò che è stato scritto.`,
+  `Il foglio, stampato con le parole sotto l'immagine, cade nella stanza sopra gli altri. Il pavimento si copre di desideri che nessuno legge per intero e che ognuno attraversa cercando il proprio, riconoscibile soltanto dalle parole che vi ha lasciato.`,
+  `Si scrive anche da lontano, dal telefono, e il desiderio raggiunge la stanza come tutti gli altri; la pagina resta a chi l'ha scritto, per tornare a vedere la sua immagine quando la macchina l'ha composta.`,
+  `Wish Room è stata installata a Glitch, al Château du Fay di Joigny, in Francia, la notte del 7 novembre 2026.`,
+];
+const href = en ? '/wish-room' : '/wish-room/italiano';
+---
+<div class="collection" id="wish-room">
+  <div class="sec-head reveal">
+    <h2>Wish Room</h2>
+    <span class="mono">Glitch, Château du Fay, 2026</span>
+  </div>
+  <div class="coll-intro prose prose-wide reveal">
+    {intro.map((p) => <p>{p}</p>)}
+  </div>
+
+  <div class="grid3">
+    {wishes.map((w) => (
+      <figure class="plate plate-wish reveal" tabindex="0">
+        <Image src={w.src} alt={en ? w.en : w.it} class="plate-cover" style={`object-position:center ${w.pos ?? 'center'}`} widths={[400, 768]} sizes="(max-width:820px) 100vw, 33vw" />
+        <figcaption class="plate-cap"><span class="pwish">{en ? w.en : w.it}</span></figcaption>
+      </figure>
+    ))}
+  </div>
+
+  <div class="coll-intro prose prose-wide reveal wish-cta">
+    <a href={href} class="back-link">{en ? 'Enter the Wish Room' : 'Entra nella Wish Room'} &#8594;</a>
+  </div>
+</div>
+
+<style>
+  .plate-wish{margin:0}
+  .wish-cta{padding-top:clamp(1.5rem,4vh,2.5rem)}
+</style>
