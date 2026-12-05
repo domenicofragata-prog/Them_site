@@ -7,6 +7,7 @@ import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import { getRelativeLocaleUrl } from 'astro:i18n';
 import { t, type Lang } from '../../i18n/ui';
+import { slugSerie } from '../../lib/serie';
 
 export async function getStaticPaths() {
   const works = await getCollection('works');
@@ -18,6 +19,8 @@ const { Content } = await render(work);
 const lang = (Astro.currentLocale ?? 'it') as Lang;
 const tr = t(lang);
 const url = (p: string) => getRelativeLocaleUrl(lang, p);
+const serieSlug = slugSerie(work.data.series);
+const back = url(serieSlug ? 'arte/' + serieSlug : 'arte');
 
 const title = lang === 'en' ? work.data.title_en : work.data.title_it;
 const isPP = work.data.series === 'Prompt Poetry';
@@ -49,7 +52,7 @@ const artworkLd = {
   <FacePage title={name}>
     <section class="prose" style="max-width:none">
       <div class="wrap">
-        <a href={url('arte')} class="back-link" style="margin:0 0 1.2rem">&#8592; {tr('back')}</a>
+        <a href={back} class="back-link" style="margin:0 0 1.2rem">&#8592; {tr('back')}</a>
         <p class="mono">{meta}</p>
       </div>
     </section>
@@ -73,7 +76,7 @@ const artworkLd = {
       <div class="wrap">
         {isPP && lang !== 'en' && poem && <p class="poem-text">{poem}</p>}
         <Content />
-        <a href={url('arte')} class="back-link">&#8592; {tr('back')}</a>
+        <a href={back} class="back-link">&#8592; {tr('back')}</a>
       </div>
     </section>
   </FacePage>

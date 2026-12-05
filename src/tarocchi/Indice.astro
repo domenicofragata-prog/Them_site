@@ -21,7 +21,7 @@ const ld = {
   hasPart: ARCANI.map((a) => ({ '@type': 'VisualArtwork', name: `${a.numero} ${a.titolo[lingua]}`, url: `${sito}${url(a.slug)}`, image: `${sito}/tarocchi/${a.slug}/carta.jpg` })),
 };
 ---
-<Base title={`${T.titolo} · THEM · Domenico Fragata`} description={T.descrizione} jsonld={ld}>
+<Base title={`${T.titolo} · THEM · Domenico Fragata`} description={T.descrizione} jsonld={ld} image="/tarocchi/og.jpg">
   <FacePage title={T.titolo} lead={T.sottotitolo} leadClass="lead-wide">
     <section class="prose prose-wide">
       <div class="wrap">
@@ -39,11 +39,15 @@ const ld = {
         </a>
       ))}
     </section>
+    <div class="wrap ti-fine">
+      <a href={arte} class="back-link">&#8592; {T.arte}</a>
+    </div>
   </FacePage>
 </Base>
 
 <style>
-  .ti-griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.6rem); padding-bottom: clamp(4rem, 9vh, 7rem); }
+  .ti-fine { padding-bottom: clamp(4rem, 9vh, 7rem); }
+  .ti-griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.6rem); padding-bottom: clamp(1rem, 3vh, 2rem); }
   .ti-carta { display: flex; flex-direction: column; gap: .4rem; }
   .ti-carta img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--hair); transition: transform .5s ease, box-shadow .5s ease; }
   .ti-carta:hover img { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--bronze), 0 24px 60px rgba(0,0,0,.6); }

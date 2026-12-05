@@ -171,6 +171,7 @@ footer.site{padding:clamp(3.5rem,8vh,6rem) 0 3rem}
 .collection + .collection{margin-top:clamp(2rem,5vh,4rem)}
 .collection .sec-head h2{font-style:italic}
 .coll-intro.prose{padding-top:0;padding-bottom:clamp(2rem,5vh,3.5rem)}
+.coll-kicker{color:var(--ash);padding-top:clamp(1rem,3vh,2rem);margin-bottom:1.8rem}
 .prose.prose-wide{max-width:none}
 .prose.prose-wide p{text-align:justify;text-justify:inter-word}
 .prose p{margin-top:1.2rem;font-size:1.08rem;line-height:1.7;color:#cfc6b6}

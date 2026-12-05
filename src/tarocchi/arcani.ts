@@ -774,5 +774,5 @@ export const ARCANI: Arcano[] = [
   },
 ];
 
-export const URL_IT = (slug: string) => `/arte/tarocchi-cabalistici/${slug}`;
-export const URL_EN = (slug: string) => `/en/arte/tarocchi-cabalistici/${slug}`;
+export const URL_IT = (slug: string) => `/arte/secret-languages/${slug}`;
+export const URL_EN = (slug: string) => `/en/arte/secret-languages/${slug}`;

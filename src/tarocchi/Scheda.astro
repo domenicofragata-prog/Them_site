@@ -8,7 +8,7 @@ interface Props { arcano: Arcano; lingua: Lingua }
 const { arcano: a, lingua } = Astro.props;
 const T = SEZIONE[lingua];
 const url = lingua === 'it' ? URL_IT : URL_EN;
-const indice = lingua === 'it' ? '/arte/tarocchi-cabalistici' : '/en/arte/tarocchi-cabalistici';
+const indice = lingua === 'it' ? '/arte/secret-languages' : '/en/arte/secret-languages';
 const arte = lingua === 'it' ? '/arte' : '/en/arte';
 const i = ARCANI.findIndex((x) => x.slug === a.slug);
 const prima = i > 0 ? ARCANI[i - 1] : null;
@@ -35,7 +35,7 @@ const ld = {
   creator: { '@type': 'Person', '@id': `${sito}/#person`, name: 'Domenico Fragata' },
 };
 ---
-<Base title={titoloPagina} description={descrizione} jsonld={ld}>
+<Base title={titoloPagina} description={descrizione} jsonld={ld} image={`/tarocchi/${a.slug}/og.jpg`}>
   <article class="tc">
     <nav class="tc-briciole wrap" aria-label="Breadcrumb">
       <a href={arte}>{T.arte}</a><span aria-hidden="true">/</span><a href={indice}>{T.titolo}</a><span aria-hidden="true">/</span><span>{T.arcano} {a.numero}</span>

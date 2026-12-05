@@ -1,0 +1,57 @@
+---
+// L'indice della pagina Arte: un riquadro per ogni serie, ciascuno porta alla pagina della serie.
+import { getCollection } from 'astro:content';
+import { getRelativeLocaleUrl } from 'astro:i18n';
+import type { ImageMetadata } from 'astro';
+import SerieBox from './SerieBox.astro';
+import Invito from '../tarocchi/Invito.astro';
+import { SERIE, WISH_ROOM } from '../lib/serie';
+import { type Lang } from '../i18n/ui';
+import oca from '../assets/opere/wish-room/oca.jpg';
+import luceBuio from '../assets/opere/wish-room/luce-nel-buio.jpg';
+import tramonto from '../assets/opere/wish-room/tramonto.jpg';
+
+const lang = (Astro.currentLocale ?? 'it') as Lang;
+const en = lang === 'en';
+const url = (p: string) => getRelativeLocaleUrl(lang, p);
+const all = await getCollection('works');
+
+// tre opere per serie: sinistra, centro, destra. Di norma l'opera in evidenza sta al centro;
+// SCELTE fissa le posizioni decise a mano.
+const SCELTE: Record<string, Record<number, string>> = {
+  'Prompt Poetry': { 1: 'il-fiore' },
+  'Essence': { 1: 'krishna' },
+  'Archetipi': { 2: 'circe' },
+  'Gods of the Digital Age': { 1: 'artemide' },
+  'The Codes of Beauty': { 0: 'orlando' },
+  'Algorithm Monks': { 0: 'algorithmic-soul', 1: 'monk-of-algorithms', 2: 'beyond-human' },
+};
+function tre(series: string): ImageMetadata[] {
+  const items = all.filter((w) => w.data.series === series && w.data.cover).sort((a, b) => a.data.order - b.data.order);
+  const featured = items.find((w) => w.data.featured);
+  const rest = items.filter((w) => w !== featured);
+  const scelte = (featured ? [rest[0], featured, rest[1]] : rest.slice(0, 3)).filter(Boolean);
+  for (const [pos, id] of Object.entries(SCELTE[series] ?? {})) {
+    const w = items.find((x) => x.id === id);
+    if (!w) continue;
+    const gia = scelte.indexOf(w);
+    if (gia >= 0) scelte[gia] = scelte[Number(pos)];
+    scelte[Number(pos)] = w;
+  }
+  return scelte.map((w) => w.data.cover!);
+}
+const vai = en ? 'The works' : 'Le opere';
+const [pp, ...altre] = SERIE;
+---
+<section class="wrap arte-indice">
+  <Invito lingua={lang} />
+  <SerieBox href={url('arte/' + pp.slug)} kicker={pp.kicker} titolo={pp.name} sotto={en ? pp.sotto_en : pp.sotto_it} vai={vai} immagini={tre(pp.series)} />
+  <SerieBox href={url('arte/' + WISH_ROOM.slug)} kicker={WISH_ROOM.kicker} titolo={WISH_ROOM.name} sotto={en ? WISH_ROOM.sotto_en : WISH_ROOM.sotto_it} vai={en ? 'The wishes' : 'I desideri'} immagini={[luceBuio, oca, tramonto]} />
+  {altre.map((c) => (
+    <SerieBox href={url('arte/' + c.slug)} kicker={c.kicker} titolo={c.name} sotto={en ? c.sotto_en : c.sotto_it} vai={vai} immagini={tre(c.series)} />
+  ))}
+</section>
+
+<style>
+  .arte-indice { display: grid; gap: clamp(1rem, 2.5vh, 1.6rem); padding-bottom: clamp(4rem, 9vh, 7rem); }
+</style>

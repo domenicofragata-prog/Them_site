@@ -1,8 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import FacePage from '../../components/FacePage.astro';
-import Invito from '../../tarocchi/Invito.astro';
-import WorksGrid from '../../components/WorksGrid.astro';
+import ArteIndice from '../../components/ArteIndice.astro';
 import { t, type Lang } from '../../i18n/ui';
 
 const lang = (Astro.currentLocale ?? 'en') as Lang;
@@ -10,7 +9,6 @@ const tr = t(lang);
 ---
 <Base title="Contemporary sacred art — THEM · Domenico Fragata" description={tr('page.arte.lead')}>
   <FacePage title={tr('nav.arte')} lead={tr('page.arte.lead')} leadClass="lead-wide">
-    <Invito lingua="en" />
-    <WorksGrid />
+    <ArteIndice />
   </FacePage>
 </Base>

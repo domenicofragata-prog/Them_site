@@ -44,6 +44,8 @@ const wishes = [
     en: `I wish the morning light would last until the evening.` },
 ];
 
+interface Props { testata?: boolean }
+const { testata = true } = Astro.props;
 const lang = (Astro.currentLocale ?? 'it') as Lang;
 const en = lang === 'en';
 
@@ -61,10 +63,14 @@ const intro = en ? [
 const href = en ? '/wish-room' : '/wish-room/italiano';
 ---
 <div class="collection" id="wish-room">
-  <div class="sec-head reveal">
-    <h2>Wish Room</h2>
-    <span class="mono">Glitch, Château du Fay, 2026</span>
-  </div>
+  {testata ? (
+    <div class="sec-head reveal">
+      <h2>Wish Room</h2>
+      <span class="mono">Glitch, Château du Fay, 2026</span>
+    </div>
+  ) : (
+    <p class="mono coll-kicker reveal">Glitch, Château du Fay, 2026</p>
+  )}
   <div class="coll-intro prose prose-wide reveal">
     {intro.map((p) => <p>{p}</p>)}
   </div>
