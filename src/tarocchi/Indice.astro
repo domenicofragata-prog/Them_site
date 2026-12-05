@@ -1,0 +1,54 @@
+---
+// L'indice dei Tarocchi cabalistici, nella sezione Arte.
+import '@fontsource/frank-ruhl-libre/hebrew-400.css';
+import Base from '../layouts/Base.astro';
+import FacePage from '../components/FacePage.astro';
+import { ARCANI, SEZIONE, URL_IT, URL_EN, type Lingua } from './arcani';
+
+interface Props { lingua: Lingua }
+const { lingua } = Astro.props;
+const T = SEZIONE[lingua];
+const url = lingua === 'it' ? URL_IT : URL_EN;
+const arte = lingua === 'it' ? '/arte' : '/en/arte';
+const sito = 'https://themproject.ai';
+const ld = {
+  '@context': 'https://schema.org',
+  '@type': 'CreativeWorkSeries',
+  name: T.titolo,
+  description: T.descrizione,
+  inLanguage: lingua,
+  creator: { '@type': 'Person', '@id': `${sito}/#person`, name: 'Domenico Fragata' },
+  hasPart: ARCANI.map((a) => ({ '@type': 'VisualArtwork', name: `${a.numero} ${a.titolo[lingua]}`, url: `${sito}${url(a.slug)}`, image: `${sito}/tarocchi/${a.slug}/carta.jpg` })),
+};
+---
+<Base title={`${T.titolo} · THEM · Domenico Fragata`} description={T.descrizione} jsonld={ld}>
+  <FacePage title={T.titolo} lead={T.sottotitolo} leadClass="lead-wide">
+    <section class="prose prose-wide">
+      <div class="wrap">
+        <a href={arte} class="back-link" style="margin:0 0 .6rem">&#8592; {T.arte}</a>
+        {T.intro.map((p) => <p>{p}</p>)}
+      </div>
+    </section>
+    <section class="wrap ti-griglia" aria-label={T.titolo}>
+      {ARCANI.map((a) => (
+        <a href={url(a.slug)} class="ti-carta">
+          <img src={`/tarocchi/${a.slug}/carta-sm.jpg`} width="500" height="857" alt={`${a.numero} ${a.nomeCarta || a.titolo[lingua]}`} loading="lazy" />
+          <span class="ti-numero">{a.numero}</span>
+          <span class="ti-nome">{a.titolo[lingua]}</span>
+          <span class="mono"><bdi lang="he">{a.lettere}</bdi> · {a.lettera[lingua].split(',')[0]}</span>
+        </a>
+      ))}
+    </section>
+  </FacePage>
+</Base>
+
+<style>
+  .ti-griglia { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1.4rem, 3vw, 2.6rem); padding-bottom: clamp(4rem, 9vh, 7rem); }
+  .ti-carta { display: flex; flex-direction: column; gap: .4rem; }
+  .ti-carta img { display: block; width: 100%; height: auto; box-shadow: 0 0 0 1px var(--hair); transition: transform .5s ease, box-shadow .5s ease; }
+  .ti-carta:hover img { transform: translateY(-4px); box-shadow: 0 0 0 1px var(--bronze), 0 24px 60px rgba(0,0,0,.6); }
+  .ti-numero { margin-top: .7rem; font-family: var(--display); color: var(--bronze); font-size: 1.1rem; letter-spacing: .08em; }
+  .ti-nome { font-family: var(--display); font-weight: 600; font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.2; }
+  .ti-carta bdi { font-family: 'Frank Ruhl Libre', serif; font-size: 1rem; letter-spacing: 0; }
+  @media (max-width: 900px) { .ti-griglia { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>

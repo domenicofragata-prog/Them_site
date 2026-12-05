@@ -1,0 +1,11 @@
+---
+// Tarocchi cabalistici, la scheda di un arcano in italiano. I QR stampati portano qui: gli indirizzi non vanno cambiati.
+import Scheda from '../../../tarocchi/Scheda.astro';
+import { ARCANI } from '../../../tarocchi/arcani';
+
+export function getStaticPaths() {
+  return ARCANI.map((arcano) => ({ params: { slug: arcano.slug }, props: { arcano } }));
+}
+const { arcano } = Astro.props;
+---
+<Scheda arcano={arcano} lingua="it" />

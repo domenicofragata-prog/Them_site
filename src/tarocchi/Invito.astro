@@ -1,0 +1,37 @@
+---
+// Il richiamo ai Tarocchi cabalistici nella pagina Arte, sopra la griglia delle opere.
+import { SEZIONE, type Lingua } from './arcani';
+interface Props { lingua: Lingua }
+const { lingua } = Astro.props;
+const T = SEZIONE[lingua];
+const href = lingua === 'it' ? '/arte/tarocchi-cabalistici' : '/en/arte/tarocchi-cabalistici';
+const tre = ['il-bagatto', 'la-papessa', 'il-mondo'];
+---
+<section class="wrap tv">
+  <a href={href} class="tv-link">
+    <span class="tv-carte" aria-hidden="true">
+      {tre.map((s) => <img src={`/tarocchi/${s}/carta-sm.jpg`} width="500" height="857" alt="" loading="lazy" />)}
+    </span>
+    <span class="tv-testo">
+      <span class="mono">{lingua === 'it' ? 'Serie' : 'Series'}</span>
+      <span class="tv-titolo">{T.titolo}</span>
+      <span class="tv-sotto">{T.sottotitolo}</span>
+      <span class="mono tv-vai">{lingua === 'it' ? 'Le schede degli arcani' : 'The sheets of the arcana'} →</span>
+    </span>
+  </a>
+</section>
+
+<style>
+  .tv { padding-bottom: clamp(2.5rem, 6vh, 4rem); }
+  .tv-link { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.4rem, 4vw, 3.5rem); align-items: center; padding: clamp(1.2rem, 3vw, 2rem); border: 1px solid var(--hair); transition: border-color .4s; }
+  .tv-link:hover { border-color: var(--bronze); }
+  .tv-carte { display: flex; }
+  .tv-carte img { width: clamp(64px, 9vw, 110px); height: auto; box-shadow: 0 0 0 1px var(--hair), 0 12px 30px rgba(0,0,0,.6); }
+  .tv-carte img + img { margin-left: clamp(-34px, -3vw, -18px); }
+  .tv-carte img:nth-child(2) { transform: translateY(-8px); }
+  .tv-testo { display: flex; flex-direction: column; gap: .45rem; }
+  .tv-titolo { font-family: var(--display); font-weight: 600; font-size: clamp(1.4rem, 3vw, 2.1rem); line-height: 1.1; }
+  .tv-sotto { font-style: italic; color: #cfc6b6; font-size: clamp(1rem, 1.5vw, 1.15rem); }
+  .tv-vai { margin-top: .4rem; color: var(--bronze); }
+  @media (max-width: 600px) { .tv-link { grid-template-columns: 1fr; } }
+</style>
